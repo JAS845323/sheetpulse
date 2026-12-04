@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Privacy Policy — SheetPulse Browser Extension</title>
+    <meta
+      name="description"
+      content="SheetPulse Privacy Policy: 100% local webpage table extraction, zero tracking, zero analytics, and zero webpage data transmitted to external servers."
+    />
+    <link rel="icon" type="image/png" href="./assets/icon-128.png" />
+    <link rel="canonical" href="https://jas845323.github.io/sheetpulse/privacy.html" />
+    <style>
+      :root {
+        --bg: #f8fafc;
+        --surface: #ffffff;
+        --text: #0f172a;
+        --muted: #475569;
+        --border: #e2e8f0;
+        --brand: #059669;
+        color-scheme: light dark;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0b1120;
+          --surface: #111827;
+          --text: #f1f5f9;
+          --muted: #94a3b8;
+          --border: #273549;
+          --brand: #10b981;
+        }
+      }
+      @supports (color: light-dark(white, black)) {
+        :root {
+          --bg: light-dark(#f8fafc, #0b1120);
+          --surface: light-dark(#ffffff, #111827);
+          --text: light-dark(#0f172a, #f1f5f9);
+          --muted: light-dark(#475569, #94a3b8);
+          --border: light-dark(#e2e8f0, #273549);
+          --brand: light-dark(#059669, #10b981);
+        }
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+        line-height: 1.65;
+      }
+      .wrap { max-width: 780px; margin: 0 auto; padding: 36px 20px 64px; }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 32px;
+      }
+      a { color: var(--brand); }
+      h1 { margin-top: 0; font-size: 32px; letter-spacing: -0.02em; }
+      h2 { margin-top: 28px; font-size: 20px; }
+      p, li { color: var(--muted); }
+      strong, code { color: var(--text); }
+      .pill {
+        display: inline-block;
+        background: color-mix(in srgb, var(--brand) 14%, transparent);
+        color: var(--brand);
+        padding: 4px 12px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <p><a href="./">← Back to SheetPulse</a></p>
+      <article class="card">
+        <span class="pill">Effective Date: December 4, 2026</span>
+        <h1>SheetPulse Privacy Policy</h1>
+        <p>
+          <strong>SheetPulse</strong> ("the Extension") is designed with a strict
+          <strong>100% local-first privacy architecture</strong>. We do not operate any backend
+          database that collects, stores, inspects, or sells your browsing history or extracted
+          webpage data.
+        </p>
+
+        <h2>1. Webpage Content &amp; Extracted Tables</h2>
+        <p>
+          When you explicitly invoke SheetPulse on an active tab (by clicking the extension icon,
+          opening the Side Panel, pressing <code>Alt+Shift+S</code>, or using the right-click
+          context menu), SheetPulse reads the DOM of the currently active tab strictly inside your
+          browser to detect HTML <code>&lt;table&gt;</code> elements, ARIA grids, and repeating list
+          structures.
+        </p>
+        <ul>
+          <li>
+            All parsing, multi-page merging, deduplication, clipboard TSV formatting, and CSV /
+            Excel (<code>.xlsx</code>) / JSON / Markdown file generation occur
+            <strong>100% locally on your device</strong>.
+          </li>
+          <li>
+            <strong>Zero webpage content, URLs, or table rows</strong> are ever transmitted to our
+            servers or any third party.
+          </li>
+          <li>
+            Recent capture history and Multi-Page Capture sessions are stored strictly in your
+            browser's local extension storage (<code>chrome.storage.local</code>) and can be deleted
+            permanently at any time via <strong>Options → Clear All Stored Data</strong>.
+          </li>
+        </ul>
+
+        <h2>2. Analytics, Advertising &amp; Tracking</h2>
+        <p>
+          SheetPulse contains <strong>zero</strong> third-party analytics SDKs, telemetry beacons,
+          advertising trackers, remote code execution, or user profiling scripts.
+        </p>
+
+        <h2>3. Optional Pro License Verification (Polar.sh)</h2>
+        <p>
+          Using SheetPulse Free requires no account and makes zero network requests. If you choose
+          to purchase and activate a <strong>SheetPulse Pro</strong> subscription:
+        </p>
+        <ul>
+          <li>
+            Checkout, payment processing, billing, and tax compliance are handled exclusively by our
+            Merchant of Record, <a href="https://polar.sh/legal/privacy" rel="noopener noreferrer">Polar Software, Inc. (Polar.sh)</a>.
+            SheetPulse never receives or stores your credit card details.
+          </li>
+          <li>
+            When you enter a license key in the Extension, SheetPulse sends
+            <strong>only</strong> the license key, our Polar Organization ID, our SheetPulse Benefit
+            ID, and a locally generated random activation label over HTTPS directly to
+            <code>https://api.polar.sh/v1/customer-portal/license-keys/*</code> to activate,
+            periodically validate (once per 24 hours via <code>chrome.alarms</code>), or deactivate
+            your license.
+          </li>
+        </ul>
+
+        <h2>4. Browser Permissions Explained</h2>
+        <ul>
+          <li>
+            <strong><code>activeTab</code> &amp; <code>scripting</code>:</strong> Used solely to
+            extract tables/lists and highlight selected tables on the current webpage when you open
+            or trigger SheetPulse.
+          </li>
+          <li>
+            <strong><code>sidePanel</code>:</strong> Displays the SheetPulse interactive workspace,
+            column picker, live preview, and Multi-Page Capture panel beside your active webpage.
+          </li>
+          <li>
+            <strong><code>storage</code>:</strong> Stores your export preferences (CSV delimiter,
+            UTF-8 BOM, theme), local capture history, and Pro license cache locally in your browser.
+          </li>
+          <li>
+            <strong><code>contextMenus</code>:</strong> Adds a right-click shortcut to extract
+            tables from the current page.
+          </li>
+          <li>
+            <strong><code>alarms</code>:</strong> Schedules a lightweight daily background check to
+            verify active Pro license keys against <code>api.polar.sh</code>.
+          </li>
+          <li>
+            <strong>Host permission (<code>https://api.polar.sh/*</code>):</strong> Used strictly
+            for Pro license key activation, validation, and deactivation.
+          </li>
+        </ul>
+
+        <h2>5. Data Deletion &amp; Contact</h2>
+        <p>
+          Uninstalling SheetPulse or clicking <strong>Clear All Stored Data</strong> in Options
+          immediately erases all locally stored captures, settings, and cached license state. For
+          privacy questions, refund requests, or support, contact
+          <a href="mailto:jason0323teng@gmail.com">jason0323teng@gmail.com</a>.
+        </p>
+      </article>
+    </div>
+  </body>
+</html>
